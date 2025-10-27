@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enfoque CTSA Argentina - Infografía Visual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 20px;
+            line-height: 1.7;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '🇦🇷';
+            position: absolute;
+            font-size: 15em;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .header h1 {
+            font-size: 4em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.8em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+        
+        .header .country {
+            font-size: 1.3em;
+            color: #74b9ff;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content {
+            padding: 60px 50px;
+        }
+        
+        /* NUBE DE PALABRAS - FUTURO DESEADO */
+        .word-cloud-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 60px;
+            border-radius: 25px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .word-cloud-section h2 {
+            text-align: center;
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .word-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 400px;
+            padding: 40px;
+        }
+        
+        .word-item {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: white;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .word-item:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .word-size-1 { font-size: 3em; background: linear-gradient(135deg, #667eea, #764ba2); animation-delay: 0s; }
+        .word-size-2 { font-size: 2.5em; background: linear-gradient(135deg, #f093fb, #f5576c); animation-delay: 0.5s; }
+        .word-size-3 { font-size: 2em; background: linear-gradient(135deg, #4facfe, #00f2fe); animation-delay: 1s; }
+        .word-size-4 { font-size: 2.2em; background: linear-gradient(135deg, #43e97b, #38f9d7); animation-delay: 1.5s; }
+        .word-size-5 { font-size: 1.8em; background: linear-gradient(135deg, #fa709a, #fee140); animation-delay: 2s; }
+        .word-size-6 { font-size: 2.8em; background: linear-gradient(135deg, #30cfd0, #330867); animation-delay: 2.5s; }
+        
+        /* MAPA MENTAL - DEFINICIÓN CTSA */
+        .mind-map-section {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 60px;
+            border-radius: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .mind-map-section h2 {
+            text-align: center;
+            font-size: 3em;
+            color: #006064;
+            margin-bottom: 50px;
+        }
+        
+        .mind-map {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 600px;
+            padding: 40px;
+        }
+        
+        .central-node {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, #0f2027, #2c5364);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            z-index: 10;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border: 8px solid white;
+        }
+        
+        .central-node h3 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .central-node p {
+            font-size: 0.9em;
+            opacity: 0.9;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .branch-node {
+            position: absolute;
+            width: 220px;
+            padding: 25px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border-left: 6px solid;
+        }
+        
+        .branch-node:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+        
+        .branch-node h4 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .branch-node p {
+            font-size: 1em;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .branch-1 { top: 50px; left: 50%; transform: translateX(-50%); border-left-color: #e74c3c; }
+        .branch-1 h4 { color: #e74c3c; }
+        
+        .branch-2 { top: 50%; right: 50px; transform: translateY(-50%); border-left-color: #3498db; }
+        .branch-2 h4 { color: #3498db; }
+        
+        .branch-3 { bottom: 50px; left: 50%; transform: translateX(-50%); border-left-color: #2ecc71; }
+        .branch-3 h4 { color: #2ecc71; }
+        
+        .branch-4 { top: 50%; left: 50px; transform: translateY(-50%); border-left-color: #f39c12; }
+        .branch-4 h4 { color: #f39c12; }
+        
+        /* Líneas conectoras SVG */
+        .connector-line {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        /* DIAGRAMA DE FLUJO - VENTAJAS */
+        .advantages-section {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 60px;
+            border-radius: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .advantages-section h2 {
+            text-align: center;
+            font-size: 3em;
+            color: #1b5e20;
+            margin-bottom: 50px;
+        }
+        
+        .flow-diagram {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+        
+        .flow-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            border-top: 8px solid #2ecc71;
+            transition: all 0.3s ease;
+        }
+        
+        .flow-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+        
+        .flow-icon {
+            font-size: 4em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .flow-box h3 {
+            font-size: 2em;
+            color: #27ae60;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .flow-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .flow-box li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .flow-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #2ecc71;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+        
+        /* MAPA DE PROBLEMAS - COMPLICACIONES */
+        .problems-section {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            padding: 60px;
+            border-radius: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .problems-section h2 {
+            text-align: center;
+            font-size: 3em;
+            color: #b71c1c;
+            margin-bottom: 50px;
+        }
+        
+        .problems-map {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .problem-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 8px solid #e74c3c;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .problem-card::before {
+            content: '⚠';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 3em;
+            opacity: 0.1;
+        }
+        
+        .problem-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .problem-number {
+            background: #e74c3c;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .problem-card h3 {
+            font-size: 1.8em;
+            color: #c0392b;
+            margin-bottom: 15px;
+        }
+        
+        .problem-card p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        .problem-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .problem-card li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+            font-size: 1.05em;
+        }
+        
+        .problem-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        /* DATOS ESTADÍSTICOS VISUALES - ARGENTINA */
+        .stats-argentina {
+            background: linear-gradient(135deg, #e3f2fd 0%, #90caf9 100%);
+            padding: 60px;
+            border-radius: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .stats-argentina h2 {
+            text-align: center;
+            font-size: 3em;
+            color: #0d47a1;
+            margin-bottom: 50px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        
+        .stat-visual {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border-bottom: 6px solid #2196f3;
+        }
+        
+        .stat-visual:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        }
+        
+        .stat-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#2196f3 0deg 291.6deg, #e0e0e0 291.6deg 360deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px auto;
+            position: relative;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.1);
+        }
+        
+        .stat-circle::before {
+            content: '';
+            width: 160px;
+            height: 160px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: bold;
+            color: #1565c0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-label {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+        
+        .stat-description {
+            font-size: 1em;
+            color: #666;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+        
+        /* DIAGRAMA COMPARATIVO */
+        .comparison-diagram {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe0b2 100%);
+            padding: 60px;
+            border-radius: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .comparison-diagram h2 {
+            text-align: center;
+            font-size: 3em;
+            color: #e65100;
+            margin-bottom: 50px;
+        }
+        
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 100px 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .comparison-side {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            min-height: 500px;
+        }
+        
+        .comparison-side.left {
+            border-top: 10px solid #e74c3c;
+        }
+        
+        .comparison-side.right {
+            border-top: 10px solid #2ecc71;
+        }
+        
+        .comparison-side h3 {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .comparison-side.left h3 {
+            color: #c0392b;
+        }
+        
+        .comparison-side.right h3 {
+            color: #27ae60;
+        }
+        
+        .comparison-item {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            font-size: 1.15em;
+            line-height: 1.6;
+        }
+        
+        .comparison-side.left .comparison-item {
+            background: #ffebee;
+            border-left: 5px solid #e74c3c;
+        }
+        
+        .comparison-side.right .comparison-item {
+            background: #e8f5e9;
+            border-left: 5px solid #2ecc71;
+        }
+        
+        .vs-divider {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 15px 40px rgba(243, 156, 18, 0.4);
+            border: 6px solid white;
+        }
+        
+        /* INFOGRAFÍA FINAL */
+        .final-section {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            padding: 60px;
+            border-radius: 25px;
+            text-align: center;
+        }
+        
+        .final-section h2 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .final-section p {
+            font-size: 1.4em;
+            line-height: 1.9;
+            max-width: 1200px;
+            margin: 0 auto 30px auto;
+            opacity: 0.95;
+        }
+        
+        .key-message {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            font-size: 1.6em;
+            font-style: italic;
+            margin-top: 40px;
+            border: 3px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        @media (max-width: 1200px) {
+            .flow-diagram, .problems-map, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .vs-divider {
+                margin: 30px auto;
+            }
+            
+            .mind-map {
+                min-height: 1200px;
+            }
+            
+            .branch-node {
+                position: relative !important;
+                margin: 20px auto;
+            }
+            
+            .branch-1, .branch-2, .branch-3, .branch-4 {
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                bottom: auto !important;
+                transform: none !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .word-item {
+                font-size: 1.5em !important;
+            }
+            
+            .section-title {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ENFOQUE CTSA</h1>
+            <p class="subtitle">Ciencia • Tecnología • Sociedad • Ambiente</p>
+            <p class="country">🇦🇷 Contexto Educativo Argentino</p>
+        </div>
+        
+        <div class="content">
+            <!-- NUBE DE PALABRAS: FUTURO DESEADO -->
+            <div class="word-cloud-section">
+                <h2>🌟 El Futuro que Soñamos para Nuestros Estudiantes</h2>
+                <p style="text-align: center; font-size: 1.3em; color: #555; margin-bottom: 30px;">
+                    ¿Cómo queremos que sean los chicos y chicas argentinos cuando sean adultos?
+                </p>
+                <div class="word-cloud">
+                    <div class="word-item word-size-1">CURIOSOS</div>
+                    <div class="word-item word-size-6">CREATIVOS</div>
+                    <div class="word-item word-size-2">CRÍTICOS</div>
+                    <div class="word-item word-size-4">COMPROMETIDOS</div>
+                    <div class="word-item word-size-3">EMPÁTICOS</div>
+                    <div class="word-item word-size-5">VALIENTES</div>
+                    <div class="word-item word-size-2">ÉTICOS</div>
+                    <div class="word-item word-size-4">LIBRES</div>
+                    <div class="word-item word-size-3">APASIONADOS</div>
+                    <div class="word-item word-size-5">AUTÉNTICOS</div>
+                    <div class="word-item word-size-2">GENEROSOS</div>
+                    <div class="word-item word-size-3">SOLIDARIOS</div>
+                    <div class="word-item word-size-4">HACEDORES</div>
+                    <div class="word-item word-size-6">FELICES</div>
+                </div>
+                <p style="text-align: center; font-size: 1.2em; color: #2c3e50; margin-top: 30px; font-style: italic;">
+                    <strong>"La educación nunca es neutra: o formamos para esta lista soñada, o estamos formando para una anti-lista"</strong>
+                </p>
+            </div>
+            
+            <!-- MAPA MENTAL: DEFINICIÓN CTSA -->
+            <div class="mind-map-section">
+                <h2>🗺️ Mapa Conceptual: ¿Qué es el Enfoque CTSA?</h2>
+                <div class="mind-map">
+                    <svg class="connector-line" width="100%" height="100%">
+                        <line x1="50%" y1="50%" x2="50%" y2="15%" stroke="#e74c3c" stroke-width="4" stroke-dasharray="10,5"/>
+                        <line x1="50%" y1="50%" x2="85%" y2="50%" stroke="#3498db" stroke-width="4" stroke-dasharray="10,5"/>
+                        <line x1="50%" y1="50%" x2="50%" y2="85%" stroke="#2ecc71" stroke-width="4" stroke-dasharray="10,5"/>
+                        <line x1="50%" y1="50%" x2="15%" y2="50%" stroke="#f39c12" stroke-width="4" stroke-dasharray="10,5"/>
+                    </svg>
+                    
+                    <div class="central-node">
+                        <h3>CTSA</h3>
+                        <p>Proyecto educativo para formar ciudadanos críticos y comprometidos</p>
+                    </div>
+                    
+                    <div class="branch-node branch-1">
+                        <h4>🔬 CIENCIA</h4>
+                        <p>Conocimiento como producto (conceptos) y proceso (investigación)</p>
+                    </div>
+                    
+                    <div class="branch-node branch-2">
+                        <h4>💻 TECNOLOGÍA</h4>
+                        <p>Innovación y aplicación práctica del conocimiento científico</p>
+                    </div>
+                    
+                    <div class="branch-node branch-3">
+                        <h4>🌱 AMBIENTE</h4>
+                        <p>Sostenibilidad y responsabilidad con el planeta</p>
+                    </div>
+                    
+                    <div class="branch-node branch-4">
+                        <h4>👥 SOCIEDAD</h4>
+                        <p>Contexto social, democracia participativa y toma de decisiones</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DATOS ESTADÍSTICOS DE ARGENTINA -->
+            <div class="stats-argentina">
+                <h2>📊 Datos del Contexto Educativo Argentino</h2>
+                <div class="stats-grid">
+                    <div class="stat-visual">
+                        <div class="stat-circle">
+                            <div class="stat-number">81%</div>
+                        </div>
+                        <div class="stat-label">Tiempo dedicado a<br>MEMORIZACIÓN</div>
+                        <div class="stat-description">En las escuelas de Ciudad de Buenos Aires, el 81% del tiempo se dedica a recordar información (pensamiento de orden inferior)</div>
+                    </div>
+                    
+                    <div class="stat-visual">
+                        <div class="stat-circle" style="background: conic-gradient(#e74c3c 0deg 68.4deg, #e0e0e0 68.4deg 360deg);">
+                            <div class="stat-number">19%</div>
+                        </div>
+                        <div class="stat-label">Tiempo para<br>PENSAR</div>
+                        <div class="stat-description">Solo el 19% del tiempo se dedica a habilidades superiores: comprender, analizar, evaluar, crear</div>
+                    </div>
+                    
+                    <div class="stat-visual">
+                        <div class="stat-circle" style="background: conic-gradient(#2ecc71 0deg 360deg);">
+                            <div class="stat-number">75</div>
+                        </div>
+                        <div class="stat-label">Escuelas Estudiadas</div>
+                        <div class="stat-description">Investigación en 75 escuelas públicas de CABA analizando cuadernos de clase y prácticas docentes</div>
+                    </div>
+                </div>
+                <p style="text-align: center; font-size: 1.3em; color: #0d47a1; margin-top: 40px; font-weight: 600;">
+                    🚨 <strong>ALERTA:</strong> Estamos enseñando a los chicos argentinos a NO PENSAR<br>
+                    Les estamos enseñando que aprender es repetir cosas que no terminan de entender
+                </p>
+            </div>
+            
+            <!-- DIAGRAMA DE FLUJO: VENTAJAS -->
+            <div class="advantages-section">
+                <h2>✅ Ventajas del Enfoque CTSA</h2>
+                <div class="flow-diagram">
+                    <div class="flow-box">
+                        <div class="flow-icon">🎓</div>
+                        <h3>Para Estudiantes</h3>
+                        <ul>
+                            <li>Aprendizaje <strong>significativo y relevante</strong></li>
+                            <li>Conexión con la <strong>vida cotidiana</strong></li>
+                            <li>Desarrollo de <strong>pensamiento crítico</strong></li>
+                            <li>Se vuelven <strong>investigadores activos</strong></li>
+                            <li>Aprenden a <strong>tomar decisiones informadas</strong></li>
+                            <li>Mayor <strong>motivación intrínseca</strong></li>
+                            <li><strong>Conciencia ambiental</strong> desde chicos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flow-box">
+                        <div class="flow-icon">👨‍🏫</div>
+                        <h3>Para Docentes</h3>
+                        <ul>
+                            <li>Enseñanza más <strong>auténtica</strong></li>
+                            <li>Alumnos más <strong>comprometidos</strong></li>
+                            <li>Trabajo con <strong>problemas reales</strong></li>
+                            <li>Integración <strong>interdisciplinaria</strong></li>
+                            <li>Rol de <strong>facilitador</strong>, no transmisor</li>
+                            <li>Oportunidad de <strong>innovar</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flow-box">
+                        <div class="flow-icon">🏫</div>
+                        <h3>Para Instituciones</h3>
+                        <ul>
+                            <li>Formación de <strong>ciudadanos del siglo XXI</strong></li>
+                            <li>Mejora en <strong>calidad educativa</strong></li>
+                            <li>Articulación con <strong>Marco de Organización de Aprendizajes</strong> del Ministerio</li>
+                            <li><strong>Pertinencia regional</strong> (urbano/rural)</li>
+                            <li>Vínculo <strong>escuela-comunidad</strong></li>
+                            <li>Cultura científica institucional</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flow-box">
+                        <div class="flow-icon">🇦🇷</div>
+                        <h3>Para Argentina</h3>
+                        <ul>
+                            <li><strong>Democracia participativa</strong> real</li>
+                            <li>Ciudadanos <strong>informados</strong></li>
+                            <li>Reducción de <strong>mitos y pseudociencia</strong></li>
+                            <li><strong>Sostenibilidad ambiental</strong></li>
+                            <li>Formación de <strong>científicos y tecnólogos</strong></li>
+                            <li>Sociedad más <strong>equitativa</strong></li>
+                            <li><strong>Desarrollo económico y social</strong> del país</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MAPA DE PROBLEMAS: COMPLICACIONES -->
+            <div class="problems-section">
+                <h2>⚠️ Complicaciones y Desafíos en Argentina</h2>
+                <div class="problems-map">
+                    <div class="problem-card">
+                        <div class="problem-number">1</div>
+                        <h3>💰 Falta de Recursos</h3>
+                        <p><strong>La realidad argentina:</strong></p>
+                        <ul>
+                            <li>Recursos insuficientes para ciencia y tecnología</li>
+                            <li>Falta de financiamiento sostenido</li>
+                            <li>Infraestructura inadecuada en muchas escuelas</li>
+                            <li>Sin materiales ni equipamiento científico</li>
+                            <li>Falta de voluntad política continua</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="problem-card">
+                        <div class="problem-number">2</div>
+                        <h3>🎭 Resistencia Cultural</h3>
+                        <p><strong>Barreras mentales:</strong></p>
+                        <ul>
+                            <li>Visión adultocéntrica: "investigar es solo para doctores"</li>
+                            <li>Resistencia en comunidad científica tradicional</li>
+                            <li>Maestros con tradiciones difíciles de cambiar</li>
+                            <li>Concepciones erróneas sobre "hacer ciencia"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="problem-card">
+                        <div class="problem-number">3</div>
+                        <h3>🏗️ Estructura Rígida</h3>
+                        <p><strong>El sistema tradicional:</strong></p>
+                        <ul>
+                            <li>Clases de 45-50 minutos (no permiten investigar)</li>
+                            <li>Asignaturas aisladas, no integradas</li>
+                            <li>Evaluación por memorización</li>
+                            <li>CTSA queda como actividad "extra"</li>
+                            <li>Currículo fragmentado</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="problem-card">
+                        <div class="problem-number">4</div>
+                        <h3>👨‍🎓 Formación Docente</h3>
+                        <p><strong>El problema clave:</strong></p>
+                        <ul>
+                            <li>Mayoría de docentes NO conocen CTSA</li>
+                            <li>Formación inicial centrada en contenidos</li>
+                            <li>Capacitaciones cortas, no formación permanente</li>
+                            <li>Sin acompañamiento en implementación</li>
+                            <li>Reproducen modelos con los que fueron formados</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="problem-card">
+                        <div class="problem-number">5</div>
+                        <h3>📋 Falta de Política</h3>
+                        <p><strong>Vacío institucional:</strong></p>
+                        <ul>
+                            <li>NO hay obligatoriedad de CTSA</li>
+                            <li>Falta de prioridad política real</li>
+                            <li>Programas sin continuidad</li>
+                            <li>Brecha entre currículo oficial y práctica real</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="problem-card">
+                        <div class="problem-number">6</div>
+                        <h3>🗺️ Disparidad Regional</h3>
+                        <p><strong>Argentina desigual:</strong></p>
+                        <ul>
+                            <li>Gran desigualdad urbano/rural</li>
+                            <li>Diferencias entre provincias</li>
+                            <li>Escuelas de contextos vulnerables sin acceso</li>
+                            <li>Dificultad para llegar a todo el país</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DIAGRAMA COMPARATIVO -->
+            <div class="comparison-diagram">
+                <h2>🔄 Educación Tradicional vs. Enfoque CTSA</h2>
+                <div class="comparison-container">
+                    <div class="comparison-side left">
+                        <h3>❌ Educación Tradicional<br>("Bancaria" - Paulo Freire)</h3>
+                        <div class="comparison-item">📚 <strong>Transmisión unidireccional:</strong> El profesor "deposita" conocimiento</div>
+                        <div class="comparison-item">💤 <strong>Estudiantes pasivos:</strong> Solo reciben información</div>
+                        <div class="comparison-item">📝 <strong>Memorización sin comprensión:</strong> Repetir para la prueba</div>
+                        <div class="comparison-item">🔒 <strong>Ciencia desconectada:</strong> Sin relación con la vida real</div>
+                        <div class="comparison-item">⚙️ <strong>Fragmentación:</strong> Asignaturas aisladas</div>
+                        <div class="comparison-item">👤 <strong>Solo para pocos:</strong> Los estudiantes "naranjas" de la primera fila</div>
+                        <div class="comparison-item">❓ <strong>Resultado:</strong> "No me hables de ciencias porque no entiendo nada"</div>
+                    </div>
+                    
+                    <div class="vs-divider">VS</div>
+                    
+                    <div class="comparison-side right">
+                        <h3>✅ Enfoque CTSA</h3>
+                        <div class="comparison-item">🎯 <strong>Construcción activa:</strong> Los estudiantes investigan y construyen</div>
+                        <div class="comparison-item">🚀 <strong>Protagonistas:</strong> Son investigadores, no receptores</div>
+                        <div class="comparison-item">🧠 <strong>Comprensión profunda:</strong> Entender el por qué y para qué</div>
+                        <div class="comparison-item">🌍 <strong>Ciencia contextualizada:</strong> Problemas reales de la comunidad</div>
+                        <div class="comparison-item">🔗 <strong>Integración:</strong> Todas las disciplinas conectadas</div>
+                        <div class="comparison-item">👥 <strong>Para todos:</strong> Diseñado para la mayoría, no solo unos pocos</div>
+                        <div class="comparison-item">💡 <strong>Resultado:</strong> Ciudadanos curiosos, críticos y comprometidos</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECCIÓN FINAL -->
+            <div class="final-section">
+                <h2>🎯 Reflexión Final para Argentina</h2>
+                <p>
+                    El enfoque CTSA representa un <strong>cambio fundamental</strong> en cómo entendemos la educación científica en Argentina. No se trata solo de agregar contenidos, sino de <strong>transformar la manera en que enseñamos y aprendemos</strong>.
+                </p>
+                <p>
+                    Con el <strong>81% del tiempo</strong> dedicado a memorización en nuestras aulas, estamos <strong>perdiendo una generación</strong> de potenciales científicos, pensadores críticos y ciudadanos comprometidos.
+                </p>
+                <p>
+                    Para que Argentina avance hacia una <strong>sociedad del conocimiento</strong>, necesitamos invertir en formación docente, recursos, políticas públicas sostenidas y, sobre todo, cambiar nuestra cultura sobre qué significa aprender ciencia.
+                </p>
+                <div class="key-message">
+                    "Si el futuro que soñamos incluye chicos curiosos, creativos, críticos y comprometidos,<br>
+                    entonces tenemos que empezar HOY a cambiar lo que hacemos en las aulas argentinas.<br><br>
+                    <strong>El enfoque CTSA es el camino, pero requiere el compromiso de todos:</strong><br>
+                    gobierno, docentes, instituciones, familias y la sociedad entera."
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
